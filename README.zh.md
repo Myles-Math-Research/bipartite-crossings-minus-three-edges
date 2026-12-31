@@ -24,7 +24,7 @@ $$
 
 [删两条边的前作](https://github.com/Myles-Math-Research/bipartite-crossings-minus-two-edges/releases/tag/v1.0.0)用未受损的行做插值。多删一条以后，完好行数刚好降到多项式的次数上限。这次的[命题 6](manuscript/paper.pdf#page=5)让受损行也参与。原多项式和测试多项式各补一个方向的零点，两组权重同步少掉一个节点，从而用上 [Schaefer–Štefankovič 推论 4.1](https://arxiv.org/pdf/2611.21516v1#page=6)的矩形情形。
 
-## 把子图的下界加起来能得到 56 吗？
+## 七对七的子图下界检验
 
 七对七时，第 2 页比较的线性下界最高为 54。即使对每个子图都施加这族不等式，并增加两条删边的约束，仍存在一组总和为 54 的[分数权重](supplement/README.md)。它只说明这些实数线性约束本身不足以推出 56。权重不代表实际画法，也不排除利用奇偶性、整数条件或其他定理的推导。
 
