@@ -1,0 +1,14 @@
+local test on 4 nodes, degrees (0, 1): 64 tournaments
+local test on 4 nodes, degrees (1, 0): 64 tournaments
+local test on 5 nodes, degrees (1, 1): 1024 tournaments
+distinct but dependent nodes, kernel polynomial u+v: [0, 0, 0, 0]
+linear bound: all 484 pairs from 2 to 23, including small-side exception
+hexagons: 2+2 internal crossings and 2 seam crossings
+5 x 5: 6
+7 x 7: 56
+9 x 9: 210
+11 x 11: 552
+13 x 13: 1190
+15 x 15: 2256
+17 x 17: 3906
+98 layouts across 49 sizes, each crossing counted once

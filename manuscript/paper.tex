@@ -1,0 +1,895 @@
+% Independent preprint. Built using the AI4Math starter, edition 2.0.
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{color}
+\hypersetup{pdftitle={Deleting Three Independent Edges from an Odd-by-Odd Complete Bipartite Graph},pdfauthor={}}
+\ShortHeadings{Deleting Three Independent Edges}{}
+\firstpageno{1}
+\newcommand{\io}{\operatorname{iocr}}
+\newcommand{\cn}{\operatorname{cr}}
+\newcommand{\rc}{\overline{\operatorname{cr}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gap}{\left\lfloor t^2/4\right\rfloor}
+\newcommand{\pow}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+\title{Deleting Three Independent Edges from an\\ Odd-by-Odd Complete Bipartite Graph}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+How many crossings can one save by omitting three connections with six distinct endpoints?
+In $K_{2r+1,2s+1}$, for $r,s\ge2$, the exact saving is $3rs-2$.
+We give a straight-line drawing and prove that every drawing has at least
+$(rs-1)(rs-2)$ independent pairs of edges crossing oddly.
+More generally, deleting $t\le 2r$ edges with distinct left endpoints
+leaves at least $r^2s^2-trs+\gap$ such pairs.
+We assign the deletions to the two positions of an ordered edge pair.
+On a row missing an entry, the polynomial under test supplies one linear
+factor and the test supplies the other. This removes one interpolation
+node and recovers the missing row in the argument.
+\end{abstract}
+\begin{keywords}
+crossing number, independent odd crossing number, complete bipartite graph, interpolation
+\end{keywords}
+
+\section{What does the third deletion save?}\label{sec:intro}
+A complete $7$ by $7$ bipartite graph needs $81$ crossings.
+Removing one edge leaves $72$. Removing two independent edges leaves $64$.
+The next saving is eight again. Even a drawing that allows repeated crossings
+and charges just one unit per independent pair crossing oddly still costs at least $56$.
+The challenge is to prove this last assertion for \emph{every} drawing.
+The usual linear lower bound for this graph stops at $54$.
+
+We draw vertices at distinct points of the plane and edges as simple continuous
+arcs joining their endpoints, with interiors avoiding all vertices.
+Intersections of edge interiors are finite, proper crossings of two edges,
+with no triple crossings. A proper crossing has a local topological disk
+in which the two arcs form a cross. Adjacent edges may cross, and a pair may
+cross repeatedly. Edges are independent if they have no endpoint in common.
+Write $\cn$ for the minimum number of crossings and $\io$ for the minimum
+number of unordered independent edge pairs crossing an odd number of times.
+Write $\rc$ for the ordinary minimum with straight edges.
+Thus $\io\le\cn\le\rc$.
+
+\begin{theorem}\label{th:exact}
+Let $r,s\ge2$ be integers, and let $M$ be any matching of size three in $K_{2r+1,2s+1}$.
+For $G=K_{2r+1,2s+1}-M$,
+\[
+                  \io(G)=\cn(G)=\rc(G)=(rs-1)(rs-2).
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:deletion}
+Let $r,s\ge2$ and let $H$ consist of $t\le 2r$ edges of $K_{2r+1,2s+1}$
+with distinct endpoints in the class of size $2r+1$.
+Their other endpoints may coincide. Then
+\begin{equation}\label{eq:bound}
+ \io(K_{2r+1,2s+1}-H)\ \ge\
+ (rs-\lfloor t/2\rfloor)(rs-\lceil t/2\rceil)
+ = r^2s^2-trs+\gap.
+\end{equation}
+\end{theorem}
+
+The extra term in~\eqref{eq:bound} is the product of the numbers of
+deletions assigned to the first and second edges of a pair. We obtain it
+by counting the free entries in an interpolation array. A geometric
+construction, starting from just ten vertices, realizes the bound for three deletions.
+
+\subsection{Comparison with existing bounds}\label{sec:comparison}
+
+The complete case follows from the work of \citet{OAI} on $\cn$ and
+\citet[Theorem~2]{SS} on $\io$. The one-edge ordinary result is in
+\citet{Chen}. The abstract of \citet{Su}
+reports ordinary results for two independent deletions when one class
+has size $3,4$ or $5$.
+The two-edge equality for all odd sizes and the method of assigning one hole to
+each position come from \citet{M2}. That proof uses all $2r-1$ intact rows
+as roots of a polynomial of degree at most $2r-2$. With three deletions
+there are just $2r-2$ such rows. The product of their linear factors
+illustrates exactly why that argument stops.
+
+For comparison, \citet[Theorem~3]{H} gives the ordinary lower bound
+\begin{equation}\label{eq:linear}
+ L(a,b)=ab\big((2r-a)(2s-b)-t\big)
+\end{equation}
+for nonnegative integers $a,b$ with $a<2r+1$ or $b<2s+1$.
+The bipartite bounds of \citet[Sections~1--2]{Nie} apply to $\io$.
+They include positive parameters with $\min(a,b)\le3$ and, by the transfer
+theorem, the pair $(r,s)$ here. Indeed the left degrees are $2s,2s+1$,
+so the local degree pairs are $(s-1,s-2)$ and $(s-1,s-1)$.
+The central value $L(r,s)$ also occurs for $\cn$ in \citet[Theorem~1.2]{Chen}.
+The matching equality condition in his Corollary~5.1 allows at most one
+deletion when both sizes are odd.
+
+If $t\le\min(r,s)$ then $L(r,s)$ is the maximum of~\eqref{eq:linear}.
+A positive value requires $0<a<2r$, $0<b<2s$ by the parameter condition.
+Reflecting $a$ to $2r-a$ if $a>r$, and likewise for $b$, preserves the
+quartic term and can only reduce the deletion penalty. For $a<r$ and $b\le s$,
+\[
+ L(a+1,b)-L(a,b)=b\big((2r-2a-1)(2s-b)-t\big)\ge0,
+\]
+and the other coordinate works the same way.
+Thus for $t=3$ and $r,s\ge3$ the gain over this entire family is two.
+When $r=2$, the choice $(2,s-1)$ already gives the required lower bound
+for both counts, and similarly for $s=2$. In particular the $5$ by $5$
+answer is six.
+
+The correction in~\eqref{eq:bound} measures the gain over the central
+value. At the other end of the deletion range, put $d=2r-t$. For
+$d=0,1$ and even for $d=-1$ the product in~\eqref{eq:bound} equals
+\[
+             L(r,s-1)=r(s-1)\big(r(s-1)+d\big).
+\]
+These cases already follow for $\io$ from \citet[Section~2]{Nie}.
+At a damaged row the required degrees are $(s-2,s-1)$, covered by
+\citet[Theorem~3]{SS}. At an intact row the degrees are $(s-2,s)$,
+covered by \citet[Theorem~1.1]{Unbal}. In particular, when $t=2r+1$
+every row is damaged and only the first test is needed. This last
+endpoint is a consequence of prior work outside the range of
+Theorem~\ref{th:deletion}.
+
+The matching results of \citet{Sadhu} and \citet[Section~7]{Nie} concern
+complete graphs. The crown graph formula in \citet[Section~5]{Nie}
+removes a perfect matching from a balanced complete bipartite graph.
+Here the main new lower-bound step is to recover \emph{every} damaged row
+while imposing only one constraint per deletion on the two positions together.
+We first prove this using the local theorem of \citet{SS}.
+Section~\ref{sec:checks} gives the independent calculations used in Lean.
+
+\section{The lower bound}\label{sec:lower}
+Give the two classes sets $A,B$ of labels of sizes $2r+1,2s+1$.
+Use independent indeterminates over $\FF_2$ and work in their rational
+function field $K$. We identify an edge with its pair of labels $(x,u)$.
+Write $E=(A\times B)\setminus H$ for the present edges.
+For $x\in A$ and $u\in B$ put
+\[
+ \alpha_x=\prod_{a\in A\setminus\{x\}}(x+a)^{-1},
+ \qquad
+ \beta_u=\prod_{b\in B\setminus\{u\}}(u+b)^{-1}.
+\]
+Lagrange interpolation, taking the coefficient in degree $2r$, gives
+$\sum_{x\in A}\alpha_x f(x)=0$ for $\deg f<2r$.
+The column version holds in degrees below $2s$.
+
+\subsection{A pairing for arbitrary drawings}\label{sec:pair}
+Fix a drawing of the remaining graph. Use the mod-two intersection
+matrix $R$ on $E\times E$ of \citet[Corollary~3.1 and (4)]{SS}.
+For independent edges it records crossing parity. For two distinct edges
+$e,f$ at a common endpoint, $R(e,f)+R(f,e)=1$.
+Moreover $z^{\mathsf T}Rz'=0$ when $z,z'$ are cycles, meaning that the
+weights sum to zero at every vertex. The last assertion extends to $K$
+since the cycle space is defined over $\FF_2$.
+
+Recall why adjacent crossings are allowed. Resolve the drawing into two
+nearby colored copies. Inside a vertex disk, join the two new vertices in a
+common gap to their respective ports beside each spoke, keeping the two colors
+in the same circular order at every spoke. For distinct spokes exactly one
+of the two ordered pairs of chords crosses. Interior crossings of the
+original edges contribute in both orders. Closed walks in the two copies have
+even intersection number in the plane. This is the resolution of \citet[Section~3]{SS}.
+The diagonal convention will play no role. Section~\ref{sec:sweep}
+also derives the identities directly from the geometry of polygonal paths.
+
+Call a polynomial $D(x,u,y,v)$ \emph{supported on present edges} if its
+value is zero on $A\times B\times A\times B$ whenever $(x,u)$ or $(y,v)$
+is missing. We give degree bounds in the displayed order of the variables.
+
+\begin{lemma}\label{lem:cycle}
+If $D$ is supported on present edges and has degrees strictly below
+$(2r,2s,2r,2s)$, then
+\begin{equation}\label{eq:cycle}
+ \sum_{(x,u),(y,v)\in E}
+ \alpha_x\beta_u\alpha_y\beta_v\,R((x,u),(y,v))D(x,u,y,v)=0 .
+\end{equation}
+\end{lemma}
+\noindent\textbf{Proof.}
+Index a matrix by the two edges and give it entries
+$\alpha_x\beta_u\alpha_y\beta_v D(x,u,y,v)$. Every column is a cycle
+by summing over each star and using the interpolation identity. The missing
+entries are zero, so summing over a star gives the full interpolation sum.
+The same holds for every row. In a basis of $K^E$ extending a basis of
+cycles, the associated tensor therefore belongs to the tensor product
+of the two cycle spaces. Equivalently, it is a sum of matrices
+$z(z')^{\mathsf T}$ with both factors cycles. Pair each term with $R$.
+\hfill\BlackBox\par\smallskip
+
+\subsection{Two polynomial spaces}\label{sec:spaces}
+In each damaged row $i$ write $c_i$ for the missing column.
+Split these $t$ rows into $F,G$ of sizes $\lfloor t/2\rfloor,\lceil t/2\rceil$,
+both at most $r$.
+
+Let $\wt_{FG}$ consist of polynomials $P(x,u,y,v)$ of degrees strictly
+below $(r,s,r,s)$ satisfying the identities
+\begin{equation}\label{eq:slots}
+ P(i,c_i,y,v)=0\quad(i\in F), \qquad
+ P(x,u,i,c_i)=0\quad(i\in G).
+\end{equation}
+Interchanging $F,G$ gives $\wt_{GF}$.
+
+\begin{lemma}\label{lem:dimension}
+Both spaces have dimension $(rs-|F|)(rs-|G|)$.
+\end{lemma}
+\noindent\textbf{Proof.}
+For the first two variables choose $r$ rows including $F$.
+On \emph{each} chosen row select $s$ columns, including its missing
+column if the row belongs to $F$. These sets of columns may differ.
+Values at the resulting $rs$ nodes are coordinates. Interpolate first
+in the column variable on each row, then in the row variable at the $r$
+chosen labels. Make an independent choice for the other two variables
+using $G$. On the product grid, \eqref{eq:slots} sets $|F|$ entire rows
+and $|G|$ entire columns of an $rs$ by $rs$ array to zero.
+The same interpolation shows that these coordinate equations imply
+the required polynomial identities. The remaining entries are free.
+\hfill\BlackBox\par\smallskip
+
+Let $T\subset E\times E$ consist of the \emph{ordered} pairs of independent
+edges with $R(e,f)=1$. We show that the values on $T$ determine each of
+the two spaces. The following local statement explains what happens when
+one column is absent.
+
+\subsection{The local test with one missing column}\label{sec:local}
+
+Write $\pow_{a,b}$ for the space of polynomials in $u,v$ of degrees at
+most $a,b$, respectively. Suppose $L_{uv}\in\{0,1\}$ with
+$L_{uv}+L_{vu}=1$ for $u\ne v$ in $B$. This is a tournament, with
+irrelevant diagonal. Set
+\[
+ \mathcal B_L(Z,J)=\sum_{u,v\in B}\beta_u\beta_v L_{uv}(u+v) Z(u,v)J(u,v).
+\]
+
+\begin{lemma}\label{lem:local}
+Let $C$ be empty or a singleton in $B$. Suppose $Z\in\pow_{s-1,s-1}$
+vanishes identically at $u=c$ for $c\in C$. If $\mathcal B_L(Z,J)=0$
+for every $J\in\pow_{s-1,s-1}$ vanishing identically at $v=c$ for $c\in C$,
+then $Z=0$. The conclusion also holds with the roles of the two variables reversed.
+\end{lemma}
+\noindent\textbf{Proof.}
+For $C=\varnothing$ this is \citet[Corollary~4.1]{SS} with $2s+1$ nodes.
+For $C=\{c\}$ write $Z=(u+c)Z_0$ and test with $J=(v+c)J_0$.
+The degree spaces are now exactly
+\[
+               Z_0\in\pow_{s-2,s-1},\qquad J_0\in\pow_{s-1,s-2}.
+\]
+Terms involving the node $c$ disappear. For $u\ne c$ the factor
+$(u+c)\beta_u$ is the interpolation weight for $B\setminus\{c\}$,
+and the same change occurs in $v$. Apply the same corollary on $2s$ nodes
+to the restricted tournament. Its two degree bounds are the floor and
+ceiling of $(2s-3)/2$. Interchanging variables transposes the tournament,
+so either order is valid. Adjoining the other labels preserves the
+nonzero determinant of the local pairing. This proves $Z_0=0$.
+\hfill\BlackBox\par\smallskip
+
+Removal of a node from interpolation weights also occurs in the
+complete-graph proof of \citet[Section~5]{SS} and the signed ordered
+test of \citet[Lemma~3.1]{Chen}. In the present application the two
+factors come from different spaces. The second factor is needed even
+in terms where just one of the two rows is the row being tested.
+
+\subsection{Recovering all rows}\label{sec:recover}
+\begin{proposition}\label{prop:recover}
+If $P\in\wt_{FG}$ vanishes on $T$, then $P=0$.
+\end{proposition}
+\noindent\textbf{Proof.}
+Fix $j\in A$, including the possibility that this row is damaged.
+Split the $2r$ labels of $A\setminus\{j\}$ into two sets $X,Y$ of
+size $r$ with
+\[
+        G\setminus\{j\}\subseteq X,\qquad F\setminus\{j\}\subseteq Y .
+\]
+This is possible by disjointness and the size bounds. Take monic
+polynomials $U,V$ with simple roots precisely $X,Y$ respectively.
+In particular $U(j)V(j)\ne0$. Choose $J\in\pow_{s-1,s-1}$ freely
+subject only to
+\[
+   J(u,c_j)=0 \text{ if }j\in F,\qquad
+   J(c_j,v)=0 \text{ if }j\in G.
+\]
+Apply Lemma~\ref{lem:cycle} to
+\begin{equation}\label{eq:localtest}
+     D=P(x,u,y,v)U(x)V(y)(u+v)J(u,v).
+\end{equation}
+The maximum row degrees are $(r-1)+r=2r-1$, and the maximum column
+degrees are $(s-1)+1+(s-1)=2s-1$. To check support, a missing first
+edge in a row of $F$ kills $P$. In a row of $G$ it kills $U$ off row $j$
+and $J$ on row $j$. A missing second edge in a row of $G$ kills $P$.
+In a row of $F$ it kills $V$ off row $j$ and $J$ on row $j$.
+
+For the remaining terms, $u=v$ kills the factor $u+v$.
+When $x\ne y$ and $u\ne v$, either $R=0$ or the pair belongs to $T$.
+When $x=y\ne j$ we have $U(x)V(y)=0$.
+Only $x=y=j$ remains. Cancel $\alpha_j^2 U(j)V(j)$ and put
+$Z(u,v)=P(j,u,j,v)$. We obtain
+\[
+                     \mathcal B_L(Z,J)=0 ,
+\]
+where $L_{uv}=R((j,u),(j,v))$ on the neighbors of $j$.
+On a damaged row complete this tournament arbitrarily at the missing
+node. All newly inserted terms are zero by \eqref{eq:slots} and the
+condition on $J$. Lemma~\ref{lem:local} applies with $C=\varnothing$
+on an intact row, with $C=\{c_j\}$ on a row of $F$, and in reversed
+order on a row of $G$. Thus $P(j,u,j,v)$ is identically zero for every $j$.
+
+The polynomial $P(x,u,x,v)$ has degree at most $2r-2$ in $x$.
+Its $2r+1$ roots give the identity $P(x,u,x,v)=0$, so $P=(x+y)P_1$.
+A nonzero quotient has both row degrees lowered by one and unchanged
+column bounds. It still vanishes on $T$, where $x+y\ne0$.
+It satisfies \eqref{eq:slots} since specialization at a prescribed edge
+leaves a nonzero polynomial factor $i+y$ or $x+i$, which can be cancelled.
+Repeat with $P_1$ using the original degree bounds in~\eqref{eq:localtest}.
+A nonzero polynomial cannot admit this descent indefinitely.
+\hfill\BlackBox\par\smallskip
+
+\noindent\textbf{Proof of Theorem~\ref{th:deletion}.}
+For $P\in\wt_{FG}$, $Q\in\wt_{GF}$ apply Lemma~\ref{lem:cycle} to
+\[
+                    (x+y)(u+v)P(x,u,y,v)Q(x,u,y,v).
+\]
+It has the required strict degrees. Each missing edge in either position
+kills one of $P,Q$. The two linear factors kill both forms of dependence.
+The restrictions of the two spaces to $T$ are therefore orthogonal for
+the diagonal bilinear form on $K^T$ with entries
+\[
+                 \alpha_x\alpha_y\beta_u\beta_v(x+y)(u+v).
+\]
+Every entry is nonzero. By Proposition~\ref{prop:recover} and its version with
+$F,G$ exchanged, the two evaluation maps are injective.
+The dimensions of orthogonal subspaces for a nondegenerate pairing sum to
+at most $|T|$, even in characteristic two. Lemma~\ref{lem:dimension}
+gives $2(rs-|F|)(rs-|G|)\le |T|$. Every odd independent pair occurs in
+both orders. Division of this integer inequality by two proves~\eqref{eq:bound}.
+\hfill\BlackBox
+
+\section{One straight-line drawing}\label{sec:upper}
+
+Let $p=r-1$ and $q=s-1$. On each side give the three affected vertices
+tags $0,1,2$ so that the missing pairs have equal tags.
+Divide the intact vertices into two groups tagged $3,4$, each of size $p$
+on the left and $q$ on the right. Start at the following five sites on
+each side. The directions specify the displacements used to separate copies.
+\begin{center}
+\begin{tabular}{c r r r r}
+\toprule
+Tag $a$ & Left site $A_a$ & Direction $D_a$ & Right site $B_a$ & Direction $E_a$\\
+\midrule
+0 &$(-82,-42)$&$(3,1)$&$(35,15)$&$(3,1)$\\
+1 &$(42,25)$&$(3,1)$&$(47,14)$&$(3,1)$\\
+2 &$(38,14)$&$(3,1)$&$(46,29)$&$(3,1)$\\
+3 &$(39,18)$&$(-1,0)$&$(24,6)$&$(-1,0)$\\
+4 &$(-29,-17)$&$(5,3)$&$(54,36)$&$(1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the original vertex indices $i=0,\ldots,2r$ and $j=0,\ldots,2s$,
+and write $a_i,b_j$ for their tags. For a large positive integer $n$ put
+\[
+       P_i=n A_{a_i}+iD_{a_i},\qquad Q_j=n B_{b_j}+j E_{b_j}.
+\]
+Join every present pair by its straight segment.
+
+\subsection{Control of the signs}\label{sec:signs}
+Write $[X,Y,Z]=\det(Y-X,Z-X)$. For two left tags $a,b$ and a right
+tag $e$ define the sign
+\[
+ \lambda(a,b,e)=
+ \begin{cases}
+  \sgn[A_a,A_b,B_e] & a\ne b,\\
+  \sgn\det(D_a,B_e-A_a) & a=b .
+ \end{cases}
+\]
+Let $\rho$ be the corresponding sign with left and right interchanged.
+All the determinants in these definitions are nonzero, as can be checked
+directly from the table. For $i<k$,
+$\sgn[P_i,P_k,Q_j]=\lambda(a_i,a_k,b_j)$ for sufficiently large $n$.
+For distinct tags the leading coefficient, in degree two, is
+$[A_{a_i},A_{a_k},B_{b_j}]$. For equal tags the degree-one coefficient
+is $(k-i)\det(D_{a_i},B_{b_j}-A_{a_i})$. The same argument works on the
+right. This is a finite set of strict conditions, so a single $n$ suffices.
+All horizontal coordinates are distinct for large $n$ by the first
+coordinates of the sites and directions.
+
+We can also rule out triple intersections without changing any of these
+signs. Put $b_*=2r+1$. Replace $P_i,Q_j$ by
+\begin{equation}\label{eq:tilt}
+                mP_i+(0,i),\qquad mQ_j+(1,b_*^j)
+\end{equation}
+for a second sufficiently large positive integer $m$, chosen after $n$.
+The old mixed determinants are now the leading coefficients in degree two.
+For three disjoint edges $(i,j),(k,l),(h,z)$ form the determinant of
+their three homogeneous line equations, using the cross product of the
+homogeneous endpoints for each row. Modulo $m$ it is
+\[
+                  b_*^j(h-k)+b_*^l(i-h)+b_*^z(k-i).
+\]
+This integer is nonzero. Divide by the smallest power of $b_*$ and reduce
+modulo $b_*$. The surviving difference has absolute value between $1$ and
+$b_*-1$.
+
+Take $m$ larger than every such absolute value to ensure nonconcurrence. Two incident edges meet only at their common
+endpoint, and the mixed determinants exclude any vertex lying on a
+nonincident edge. Thus \eqref{eq:tilt} gives an admissible straight drawing.
+Collinearity within a single class is harmless. If desired, a final
+arbitrarily small generic perturbation avoids it and preserves all strict
+conditions.
+
+\paragraph{Explicit scales.}
+For a reproducible choice take
+\[
+ W=\max(100,10r,10s),\quad n=32W^2,\quad
+ M_0=\max\big((n+1)W,b_*^{2s}\big),\quad m=32M_0^2 .
+\]
+Indeed, for points of the form $kX+Y$ with all coordinates of $X,Y$
+bounded in absolute value by $J\ge1$, each determinant is a quadratic
+in $k$. The linear and constant coefficients have magnitudes at most
+$16J^2$ and $8J^2$, since each difference of coordinates is bounded by
+$2J$ before scaling. For $k=32J^2$ the sign is that of the highest
+nonzero coefficient, which has magnitude at least one by integrality.
+Horizontal differences obey the same rule. Apply this with $J=W$ and
+then $J=M_0$. The residue representative for a triple has absolute
+value at most $3M_0^2<m$. Thus no search for a suitable displacement is needed.
+
+\subsection{Counting both pairings}\label{sec:tally}
+Take two vertices from each side, in increasing index order. Denote the
+left tags by $a,b$ and the right tags by $e,f$. Put
+\[
+ A=\lambda(a,b,e),\quad B=\lambda(a,b,f),\quad
+ C=\rho(e,f,a),\quad D=\rho(e,f,b).
+\]
+Let $w(a,e)$ equal zero if $a=e<3$, and one otherwise.
+Strict straddling of the two supporting lines gives the following number
+of crossings on these four vertices.
+\begin{align}
+ N(a,b,e,f)={}&w(a,e)w(b,f)\ind[A=C,\ B=D]\notag\\
+             &+w(a,f)w(b,e)\ind[B=-C,\ A=-D].
+ \label{eq:tally}
+\end{align}
+For instance the first segment in the first pairing sees signs $-A,C$
+at the other endpoints, and the second sees $B,-D$.
+Exchanging distinct tags on one side just interchanges the two
+summands. For equal left tags $C=D$, and reversing the displacement
+order negates $A,B$ and exchanges the two tests with equal edge weights.
+The analogous statement holds for equal right tags. This explains why
+the count needs no assumption on the order of the original indices.
+
+Here is the full nonzero list for unordered tag pairs, writing $04$ for
+$\{0,4\}$ and $33$ for two distinct vertices tagged $3$.
+Each listed combination contributes one. Each row with several choices in
+the first column applies separately to every choice.
+\begin{center}
+\begin{tabular}{l l}
+\toprule
+Left pair & Right pairs giving one crossing\\
+\midrule
+$04$ & $13,\ 24$\\
+$13$ & $24$\\
+$14$ & $03$\\
+$23$ & $03,\ 14$\\
+$04,\ 12,\ 13,\ 23$ & $33$\\
+$01,\ 04,\ 14,\ 23$ & $44$\\
+$33,\ 44$ & $01,\ 03,\ 13,\ 24,\ 33,\ 44$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries follow by substitution in~\eqref{eq:tally}. For example,
+when the left tags agree, the right tags must give the same sign against
+the left displacement line. For each of the two intact left groups the
+two sides of that line partition the five right tags as
+$\{0,1,3\}$ and $\{2,4\}$. The distinct right pairs are therefore
+$01,03,13,24$, in addition to the possible repeats.
+
+There are six combinations with no repeat, each worth $pq$ choices of
+vertices. A repeated left tag and distinct right tags give
+$2\binom p2(1+3q)$ choices, and the reverse gives $2\binom q2(1+3p)$.
+Repeats on both sides give $4\binom p2\binom q2$. Every crossing has
+exactly one such pair of endpoint sets. The total is
+\begin{align*}
+ &6pq+p(p-1)(1+3q)+q(q-1)(1+3p)+p(p-1)q(q-1)\\
+ &\qquad=6pq+p(p-1)(1+3q)+q(q-1)r^2=(rs-1)(rs-2).
+\end{align*}
+Together with Theorem~\ref{th:deletion} this proves Theorem~\ref{th:exact}.
+For $r=s=3$ the four contributions are $24,14,14,4$. \hfill\BlackBox
+
+\section{A second count on two disks}\label{sec:disks}
+
+A topological construction gives a separate check on the three terms
+in the last line of the count. Draw $K_{3,3}-M$ as the common rim of
+two disks on a sphere. The six consecutive rim points are
+\[
+ (z_0,\ldots,z_5)=
+ \big((-6,8),(-10,0),(-6,-8),(6,-8),(10,0),(6,8)\big)
+\]
+in each disk, with even indices on the right side of the bipartition.
+Let $g=(-8,4)$ and $h=(8,-4)$ be the indicated side midpoints.
+Place the remaining left and right vertices at $a_1=(-1,3), b_1=(1,-3)$
+in the first disk and $a_2=(4,1), b_2=(-4,-1)$ in the second.
+
+\definecolor{leftStar}{rgb}{0.04,0.25,0.46}
+\definecolor{rightStar}{rgb}{0.56,0.19,0.05}
+\newcommand{\rimlabel}[3]{\put(#1,#2){\makebox(0,0){\small $#3$}}}
+\newcommand{\innerlabel}[3]{\put(#1,#2){\makebox(0,0){\colorbox{white}{\small $#3$}}}}
+\newcommand{\diskrim}{%
+  \linethickness{0.68pt}%
+  \qbezier(-6,8)(-8,4)(-10,0)\qbezier(-10,0)(-8,-4)(-6,-8)%
+  \qbezier(-6,-8)(0,-8)(6,-8)\qbezier(6,-8)(8,-4)(10,0)%
+  \qbezier(10,0)(8,4)(6,8)\qbezier(6,8)(0,8)(-6,8)%
+  \put(-6,8){\circle*{.54}}\put(-10,0){\circle*{.54}}\put(-6,-8){\circle*{.54}}%
+  \put(6,-8){\circle*{.54}}\put(10,0){\circle*{.54}}\put(6,8){\circle*{.54}}%
+  \put(-8,4){\circle*{.34}}\put(8,-4){\circle*{.34}}%
+  \rimlabel{-6.2}{9}{z_0}\rimlabel{-11.1}{0}{z_1}\rimlabel{-6.2}{-9.1}{z_2}%
+  \rimlabel{6.2}{-9.1}{z_3}\rimlabel{11.1}{0}{z_4}\rimlabel{6.2}{9}{z_5}%
+  \rimlabel{-9}{4.4}{g}\rimlabel{9}{-4.4}{h}%
+}
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{7.6pt}
+\setlength{\fboxsep}{1pt}
+\renewcommand{\qbeziermax}{650}
+\begin{picture}(24,20)(-12,-10)
+  \linethickness{0.64pt}
+  {\color{leftStar}
+    \qbezier(-1,3)(-3.5,5.5)(-6,8)%
+    \qbezier(-1,3)(-3.5,-2.5)(-6,-8)%
+    \qbezier(-1,3)(4.5,1.5)(10,0)%
+    \qbezier(-1,3)(-4.5,3.5)(-8,4)%
+  }
+  {\color{rightStar}
+    \qbezier(1,-3)(-4.5,-1.5)(-10,0)%
+    \qbezier(1,-3)(3.5,-5.5)(6,-8)%
+    \qbezier(1,-3)(3.5,2.5)(6,8)%
+    \qbezier(1,-3)(4.5,-3.5)(8,-4)%
+  }
+  \qbezier(-1,3)(0,0)(1,-3)%
+  \diskrim
+  \innerlabel{-1}{3}{a_1}\innerlabel{1}{-3}{b_1}
+\end{picture}\hspace{9pt}%
+\begin{picture}(24,20)(-12,-10)
+  \linethickness{0.64pt}
+  {\color{leftStar}
+    \qbezier(4,1)(-1,4.5)(-6,8)%
+    \qbezier(4,1)(-1,-3.5)(-6,-8)%
+    \qbezier(4,1)(7,0.5)(10,0)%
+    \qbezier(4,1)(6,-1.5)(8,-4)%
+  }
+  {\color{rightStar}
+    \qbezier(-4,-1)(-7,-0.5)(-10,0)%
+    \qbezier(-4,-1)(1,-4.5)(6,-8)%
+    \qbezier(-4,-1)(1,3.5)(6,8)%
+    \qbezier(-4,-1)(-6,1.5)(-8,4)%
+  }
+  \qbezier(4,1)(0,0)(-4,-1)%
+  \diskrim
+  \innerlabel{4}{1}{a_2}\innerlabel{-4}{-1}{b_2}
+\end{picture}
+\caption{Identify the two rims point for point. At $g$ the edge $a_1b_2$
+crosses the rim. At $h$ the edge $a_2b_1$ does so. Each disk contributes
+two more crossings. The marks $g,h$ are crossing points.}
+\label{fig:disk}
+\end{figure}
+
+In each disk draw $a_i b_i$ and the three spokes from each endpoint to
+the opposite rim vertices. Join the other two pairs through $g,h$ as in
+Figure~\ref{fig:disk}.
+
+In disk one the crossing spokes have rim indices
+$(2,1),(4,5)$ in left-star, right-star order. In disk two these indices
+are $(0,5),(2,3)$. These lists follow from the segment test on the nine
+pieces in each disk. Including the rim gives six crossings. Each involves
+exactly one intact left and one intact right endpoint.
+
+To duplicate a vertex of degree $d$, separate its cyclically ordered ports
+into consecutive blocks of sizes $k$ and $d-k$. Inside a small disk,
+place the copies on a diameter between the blocks, with the ports on the
+two open semicircles. Route parallel bundles along the old arcs outside
+the disk. In each half-disk use straight segments to the ports, ordering
+the strands at a single port to avoid mutual crossings. For two copies
+and two distinct ports in the same block exactly one of the two pairings
+crosses, by circular order in that half-disk. Opposite blocks contribute
+nothing. This creates $\binom k2+\binom{d-k}2$ crossings per pair of
+copies. The bundle at the other end fans into the old endpoint in its
+own sector. Generic choices separate simultaneous crossings.
+
+First replace each $a_i$ by $p$ copies. For each degree-five star choose
+a consecutive two-port block containing exactly one of the ports to
+$b_1,b_2$. Such a block exists at a transition between marked and unmarked
+ports. Of the four local pairs of ports contributing for two copies, one
+uses only rim ports and three use a single $b$-port. Now replace each
+$b_i$ by $q$ copies, splitting its $2p+3=2r+1$ ports into blocks of
+sizes $r,r+1$. This gives $r^2$ new crossings per pair of copies.
+The original crossings, first-stage local crossings and second-stage
+local crossings thus contribute respectively
+\[
+             6pq,\qquad 2\binom p2(1+3q),\qquad 2\binom q2 r^2 .
+\]
+Removing a point of a face gives a plane drawing. The straight-line
+conclusion uses the different construction of Section~\ref{sec:upper}.
+
+\section{Independent checks of the lower bound}\label{sec:checks}
+
+Here we give the two arguments used in the formalization. The first
+retains the missing node throughout. The second computes the parity
+matrix directly from a drawing. Together they remove any need to take
+an intersection pairing or a local nonsingularity theorem as an input
+to the proof for polygonal drawings.
+
+\subsection{Differentiation with a prescribed zero}\label{sec:diff}
+
+We reprove Lemma~\ref{lem:local} on the full set of $2s+1$ nodes.
+The square test follows the method in \citet{M2}.
+For related weight derivatives see \citet[Lemma~3.8]{Sch}.
+Use the hypotheses of Lemma~\ref{lem:local} and suppose that $Z$ has
+degrees strictly below $(k,k)$ for $k\le s$. We descend on $k$,
+with the assertion immediate for $k=0$.
+
+First test against $Z(v,u)$, which is admissible. Put
+$H_{uv}=\beta_u\beta_v u Z(u,v)Z(v,u)$.
+The sum of all $H_{uv}$ is zero by interpolation in $v$, of degree
+at most $2s-2$ apart from the weight. On the other hand,
+\[
+ 0=\sum_{u,v} L_{uv}(H_{uv}+H_{vu})=\sum_{u\ne v}H_{uv}.
+\]
+Consequently $\sum_u u(\beta_u Z(u,u))^2=0$.
+Differentiating with respect to a single node annihilates all squares
+and gives $Z(u,u)=0$ at that node. The diagonal degree bound $2k-2$
+now gives $Z=(u+v)Z_1$ with degrees of $Z_1$ strictly below $(k-1,k-1)$.
+The condition at $u=c$, when present, survives by cancellation of $c+v$.
+
+Write $c=0$ for the empty case. The admissible test $(v+c)Z_1$
+gives the identity
+\begin{equation}\label{eq:shift}
+            \sum_{u,v}\beta_u\beta_v L_{uv}(v+c) Z(u,v)^2=0 .
+\end{equation}
+For a polynomial $h$ define the derivation
+$\partial[h]=\sum_{u\in B}\beta_u h(u)\partial_u$,
+where $\partial_u$ is differentiation in the label $u$.
+For $p,q$ of degree less than $s$ one has
+\begin{equation}\label{eq:deriv}
+ \partial[q^2]\beta_v=0,\qquad
+ \partial[Xp^2]\beta_v=(\beta_v p(v))^2 .
+\end{equation}
+Indeed $\beta_u\partial_u\beta_v=\beta_v\partial_v\beta_u$ by the
+product formula. Apply $\partial_v$ to $\sum_u\beta_u h(u)=0$ and
+multiply by $\beta_v$ to get
+$\partial[h]\beta_v=\beta_v\sum_u\beta_u\partial_v(h(u))$.
+Both choices of $h$ have degree at most $2s-1$. This proves
+\eqref{eq:deriv} even when the coefficients depend on the labels.
+
+Require $q(c)=0$ in the singleton case. Then $\partial[q^2]c=0$ in
+both cases. Applying $\partial[q^2]$ to \eqref{eq:shift} gives
+\[
+  0=\sum_u\beta_u W_u^2,\qquad
+       W_u=\sum_v \beta_v L_{uv} Z(u,v) q(v).
+\]
+Here $L_{uv}^2=L_{uv}$. Apply $\partial[Xp^2]$ next and use
+\eqref{eq:deriv}. Since $Z=(u+v)Z_1$, the result is
+\[
+       0=\left(\sum_u\beta_u p(u) W_u\right)^2
+        =\mathcal B_L(Z_1,p(u)q(v))^2 .
+\]
+Thus $Z_1$ annihilates the product tests.
+These product tests span all admissible tests. For example interpolate
+in $v$ at $s$ nodes including the prescribed node when present. Its
+coefficient vanishes and each other basis polynomial vanishes there.
+This proves the kernel condition for $Z_1$ at the original test degrees
+and completes the descent.
+
+\paragraph{Why distinct labels alone need not suffice.}
+An exact specialization illustrates the role of the derivatives.
+In $\FF_2(t)$ order the five nodes as $0,1,t,t^2,t^3$.
+Direct each pair forward except for the three reversed pairs
+$(1,t^2),(1,t^3),(t,t^3)$. Take $L_{uv}=1$ on the resulting arcs.
+For $s=2$, $C=\varnothing$, the nonzero polynomial $Z=u+v$
+annihilates all the tests. To see this, the arcs from zero sum to
+zero by interpolation in $v$ for each test. Multiply the remaining
+coefficients $\beta_u\beta_v(u+v)^2$ by $t^7(1+t)^6(1+t+t^2)$.
+With $d=1+t+t^2$, the six coefficients are
+\[
+\begin{array}{c|cccccc}
+ (u,v)&(1,t)&(t^2,1)&(t^3,1)&(t,t^2)&(t^3,t)&(t^2,t^3)\\ \hline
+ &t^4&t^2(1+t)^2&td&td&(1+t)^2&1 .
+\end{array}
+\]
+The weighted sums of $1,u,v,uv$ all vanish. This example concerns
+dependent labels. The labels within $B$ in the proof are algebraically
+independent.
+
+\subsection{Recovering crossing parity by a vertical sweep}\label{sec:sweep}
+
+First take finite polygonal routes with all vertices and bends at
+distinct horizontal coordinates, and no endpoint of a segment on the
+supporting line of a segment of an independent edge.
+For an edge $e$ and a vertex $z$, let $h_e(z)$ be the parity of the
+segments of $e$ whose open horizontal projection contains the abscissa
+of $z$ and whose point at that abscissa is strictly below $z$.
+Set $h_e=0$ for missing edges. Write $a\prec b$ for strict order of
+horizontal coordinates. For $e=(x,u)$ and $f=(y,v)$ set
+\begin{equation}\label{eq:sweep}
+ R(e,f)=\sum_{a\in\{x,u\},\,b\in\{y,v\}}\ind[a\prec b]
+              + h_e(y)+h_e(v)+h_f(x)+h_f(u)
+\end{equation}
+in characteristic two. Vertices in opposite classes are always distinct.
+
+For a pair of segments of independent edges, order both from left to
+right. Disjoint horizontal projections give zero on the right of
+\eqref{eq:sweep} for this pair. For nested projections the comparison
+sum is even. The two height tests at the ends of the shorter projection
+differ precisely when the vertical order switches. For interlacing
+projections the comparison sum is odd and the two height tests refer to
+opposite segments. Their values agree precisely when the order switches.
+A switch means a unique interior intersection since the height difference
+is affine. Summing over all segment pairs cancels each occurrence of
+a bend twice and gives \eqref{eq:sweep} for the two whole paths,
+including repeated crossings.
+
+For distinct incident edges the two orders in \eqref{eq:sweep} sum
+to one. The heights occur twice and exactly three unequal endpoint
+comparisons survive. Every summand omits at least one of the four
+variables. In the sum of Lemma~\ref{lem:cycle} we may insert the missing
+edges, since the test is zero there. Sum first in an omitted variable to
+obtain zero by interpolation. This proves all needed properties directly.
+
+\paragraph{Preserving parity when polygonalizing.}
+We explain why the sweep also suffices for the continuous model without
+invoking the intersection matrix theorem. Around every proper crossing
+choose a disjoint closed topological disk in its local chart, meeting
+the drawing in exactly the four branches, with alternating ends on the
+boundary. Choose a smaller round disk centered at the crossing inside it.
+On each branch use its \emph{last} contact with the small circle while
+moving out to the chart boundary. These four contacts have the same
+cyclic order up to reversal as the outer ends. Indeed the connecting
+subarcs are disjoint inside the annulus. Cutting along one reduces the
+order assertion to the separation of alternating boundary pairs in a
+disk by the Jordan curve theorem. Replace the portions between contacts
+by the two straight chords in the round disk. They cross exactly once.
+All retained portions inside that chart stay outside the round disk
+except at the chosen contacts.
+
+Keep these chords fixed. Subdivide the rest into finitely many compact
+arcs using the contacts and vertices. Between independent edges, any
+two of these pieces, including the chords, are disjoint except for the
+intended chord pairs. Disjoint compact pieces have positive distance.
+Approximate the nonchord pieces by inscribed polygonal paths
+with endpoints fixed, staying within one third of the least such
+distance by uniform continuity. No new independent intersection arises.
+
+The finitely many strict chord crossings and the separations of the
+other independent pieces persist under small perturbations. The vertex
+and bend coordinates can be chosen rational in this open set, with
+distinct abscissas and the required noncollinearities. The excluded
+equalities lie in finitely many proper polynomial zero sets.
+Scaling gives an integer drawing with the same crossing multiplicity
+for every independent pair. This proves the lower bound for continuous
+arcs from the polygonal version even though the approximating routes
+may have self-intersections.
+
+\section{Scope and verification}\label{sec:scope}
+There is also a simple boundary case. If $r=1$ and $s\ge2$, the
+construction still works, with both intact left groups empty.
+The intact right vertices induce, together with the three left vertices,
+a $K_{3,2s-2}$. Its independent odd crossing number is
+$(s-1)(s-2)$ by \citet[Theorem~2]{SS}, giving the required lower bound.
+If $r=s=1$ the graph is a hexagon. This extends the equality by symmetry
+to positive $r,s$.
+
+The matching condition is essential to the equality assertion.
+For example, deleting three edges at one right vertex of $K_{5,5}$
+leaves a $K_{5,4}$, forcing at least eight independent odd pairs.
+Even for matchings the general bound need not be sharp. For $K_{5,5}$
+minus four independent edges it gives four, while \eqref{eq:linear}
+at $a=b=1$ gives five, also for $\io$ by \citet[Section~1]{Nie}.
+Theorem~\ref{th:deletion} uses the distinct left endpoints to separate
+the two root sets and to remove at most one node per row.
+
+The drawing in Theorem~\ref{th:exact} also minimizes the number of
+independent pairs crossing at least once. Each such pair is charged at
+least as often as in the odd count, and at most as often as in the total.
+
+We checked \code{M3.lean} using Lean 4.33.1 with Mathlib.
+The main results lie in the namespace \code{M3.Plane}
+and take $r,s\ge2$.
+For every allowed integer polygonal drawing, \code{deletion} gives
+the lower bound~\eqref{eq:bound}. For any prescribed matching of
+size three, \code{exact\_main} proves both bounds and constructs a
+straight drawing in which no three independent edges have concurrent
+supporting lines. The least values are recorded in \code{minima}.
+
+The two results \code{affine\_deletion} and \code{affine\_exact} count unique intersections
+of open segments in any linearly ordered field, including the reals,
+with segment endpoints still integral. Unordered edge pairs use one
+lexicographic order. Routes may repeat segments or self-intersect.
+Nonvertical segments and the stated generic conditions between
+independent segments are required.
+
+The proof constructs the label field, differentiates as in
+Section~\ref{sec:diff}, and uses the sweep of Section~\ref{sec:sweep}.
+The two classes can reuse indeterminates since no step compares their
+field labels across classes. Determining subsets and explicit interpolation
+vectors implement the dimension estimate. The construction checks
+\eqref{eq:tally} and the weighted sum for arbitrary group sizes.
+Lean chooses the scales by eventual inequalities.
+The explicit choices in Section~\ref{sec:signs}, the reduction from
+continuous arcs, the proofs using the cited corollaries, the example
+with dependent labels and the two-disk construction are outside Lean. The separate program \code{check.py} checks small
+tournaments, the specialization, the two hexagons and sample drawings.
+The independent finite checks do not enter the proof of optimality.
+The verification script checks the fixed statement prefix and the
+axiom reports for 24 declarations. Only \code{propext},
+\code{Classical.choice} and \code{Quot.sound} occur in these reports.
+
+\paragraph{Provenance.}
+The starting research note for this project supplied the proposed
+formulas, the five-by-five sites and four copying directions
+(before the shear $(x,y)\mapsto(x+2y,y)$), and the complementary
+factors for a damaged row. The paper builds on \citet{M2}, whose
+MIT-licensed Lean code is adapted in the accompanying file.
+OpenAI Codex was used for the derivations, literature review, Lean proofs,
+computations and writing. This independent preprint has not been peer
+reviewed. Original text and figures are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+with attribution by title. Original code is MIT licensed.
+
+\begin{thebibliography}{99}
+
+\bibitem[Chen(2026)]{Chen}
+Jingzhi Chen.
+\href{https://zenodo.org/records/25711915}{Crossing numbers of complete
+bipartite graphs with a deleted edge}. Zenodo 25711915, 2026.
+
+\bibitem[Hungerl\"ander(2026)]{H}
+Philipp Hungerl\"ander.
+\href{https://arxiv.org/abs/2612.44886v1}{A crossing lemma with constant $2/27$}.
+arXiv:2612.44886v1, 2026.
+
+\bibitem[M2(2026)]{M2}
+M2.
+\href{https://github.com/Myles-Math-Research/bipartite-crossings-minus-two-edges/releases/tag/v1.0.0}{Two
+independent edges deleted from an odd-by-odd complete bipartite graph}.
+Myles Math Research, version 1.0.0, 2026.
+
+\bibitem[Nie(2026)]{Nie}
+Zirun Nie.
+\href{https://github.com/GhoulRabbit/independent-odd-crossing-lemmas/blob/b43fbfb050f53e73157c103ab8425143f417f95b/paper.tex}{Crossing
+lemmas for the independent odd crossing number}. Preprint, version 3.0, 2026.
+
+\bibitem[OpenAI(2026)]{OAI}
+OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-crossing-number-of-complete-bipartite-graphs-September-23-2026/paper.pdf}{The
+crossing number of complete bipartite graphs}. Preprint, September 23, 2026.
+
+\bibitem[Sadhu(2026)]{Sadhu}
+Ankan Sadhu.
+\href{https://arxiv.org/abs/2612.25517v1}{Crossing numbers of complete
+graphs with a matching or a Hamiltonian cycle removed}.
+arXiv:2612.25517v1, 2026.
+
+\bibitem[Schaefer and \v{S}tefankovi\v{c}(2026)]{SS}
+Marcus Schaefer and Daniel \v{S}tefankovi\v{c}.
+\href{https://arxiv.org/abs/2611.21516v1}{Crossing numbers of complete
+graphs: the independent odd crossing number}. arXiv:2611.21516v1, 2026.
+
+\bibitem[Schulze(2026a)]{Unbal}
+Thomas Schulze.
+\href{https://github.com/schulzee/harborth-conjd/blob/eb4474215afc96dbef9365aefc4aa2aa1f14aebc/paper/paper_conjd.tex\#L133-L136}{Unbalanced
+tournament detectors for Harborth's conjecture}. Version 6.0.0, 2026a.
+
+\bibitem[Schulze(2026b)]{Sch}
+Thomas Schulze.
+\href{https://hexagonmath.org/pdf/2612.11402v1}{The crossing number of complete
+tripartite graphs}. Hexagon 2612.11402v1, 2026b.
+
+\bibitem[Su and Huang(2020)]{Su}
+Zhenhua Su and Yuanqiu Huang.
+\href{https://applmath.cjoe.ac.cn/jweb_yysxxb/CN/10.12387/C2020072}{The
+crossing number of $K_{5,n}\setminus 2e$}.
+\emph{Acta Mathematicae Applicatae Sinica}, 43(6), 984--999, 2020.
+In Chinese. Abstract consulted.
+
+\end{thebibliography}
+\end{document}
+

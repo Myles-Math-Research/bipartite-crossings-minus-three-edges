@@ -1,0 +1,4 @@
+full graph: 46 edges, scaled mass 2052 denominator 38
+vertex-set pairs: 9801 size and deletion checks: 159255
+checks needing the disjoint-partner bound: 46
+all linear bounds and the odd-by-odd two-hole target passed

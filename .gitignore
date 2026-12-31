@@ -1,0 +1,8 @@
+*.olean
+*.olean.*
+*.ilean
+*.ir
+.lake/
+__pycache__/
+manuscript/jmlr2e.sty
+manuscript/.jmlr-*/

@@ -1,0 +1,76 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+3eb3ec5483fb158bc7b16abeeacd3afc0720b138c33771d85f133963c7445215  M3.lean
+Definition prefix and token check passed.
+'M3.detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.clean_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.product_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.count_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.exact_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+def M3.Plane.DeletionClaim : Prop :=
+∀ (r s : ℕ),
+  2 ≤ r →
+    2 ≤ s →
+      ∀ H ⊆ full r s,
+        Set.InjOn Prod.fst ↑H →
+          #H ≤ 2 * r →
+            have E := full r s \ H;
+            ∀ (D : On r s E),
+              (r * s - #H / 2) * (r * s - (#H + 1) / 2) ≤ once E (bitCost D.pieces) ∧
+                once E (bitCost D.pieces) ≤ once E (cost D.pieces)
+def M3.Plane.ExactClaim : Prop :=
+∀ (r s : ℕ),
+  2 ≤ r →
+    2 ≤ s →
+      ∀ H ⊆ full r s,
+        #H = 3 →
+          Set.InjOn Prod.fst ↑H →
+            Set.InjOn Prod.snd ↑H →
+              have E := full r s \ H;
+              (∀ (D : On r s E),
+                  (r * s - 1) * (r * s - 2) ≤ once E (bitCost D.pieces) ∧
+                    once E (bitCost D.pieces) ≤ once E (cost D.pieces)) ∧
+                ∃ D,
+                  Clean D ∧
+                    once E (bitCost D.pieces) = (r * s - 1) * (r * s - 2) ∧
+                      once E (cost D.pieces) = (r * s - 1) * (r * s - 2)
+M3.Plane.minima {r s : ℕ} {H : Finset (Edge ℕ)} (hr : 2 ≤ r) (hs : 2 ≤ s) (sub : H ⊆ full r s) (ch : #H = 3)
+  (hl : Set.InjOn Prod.fst ↑H) (ht : Set.InjOn Prod.snd ↑H) :
+  have A := full r s \ H;
+  have N := (r * s - 1) * (r * s - 2);
+  IsLeast (Set.range fun D => once A (bitCost D.pieces)) N ∧
+    IsLeast (Set.range fun D => once A (cost D.pieces)) N ∧ IsLeast (Set.range fun D => once A (cost (↑D).pieces)) N
+'M3.Plane.crosses_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.unique_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.no_common_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.affine_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.affine_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+M3.Plane.affine_exact {r s : ℕ} (F : Type) [Field F] [LinearOrder F] [IsStrictOrderedRing F] {H : Finset (Edge ℕ)}
+  (hr : 2 ≤ r) (hs : 2 ≤ s) (sub : H ⊆ full r s) (ch : #H = 3) (hl : Set.InjOn Prod.fst ↑H)
+  (ht : Set.InjOn Prod.snd ↑H) :
+  have A := full r s \ H;
+  have N := (r * s - 1) * (r * s - 2);
+  (∀ (D : On r s A), N ≤ once A (oddHits F D.pieces) ∧ once A (oddHits F D.pieces) ≤ once A (edgeHits F D.pieces)) ∧
+    ∃ D, Clean D ∧ once A (oddHits F D.pieces) = N ∧ once A (edgeHits F D.pieces) = N
+M3.Plane.deletion : DeletionClaim
+M3.Plane.exact_main : ExactClaim
+M3.Plane.affine_deletion {r s : ℕ} (F : Type) [Field F] [LinearOrder F] [IsStrictOrderedRing F] {H : Finset (Edge ℕ)}
+  (hr : 2 ≤ r) (hs : 2 ≤ s) (sub : H ⊆ full r s) (hl : Set.InjOn Prod.fst ↑H) (size : #H ≤ 2 * r) :
+  have A := full r s \ H;
+  ∀ (D : On r s A),
+    (r * s - #H / 2) * (r * s - (#H + 1) / 2) ≤ once A (oddHits F D.pieces) ∧
+      once A (oddHits F D.pieces) ≤ once A (edgeHits F D.pieces)
+'M3.Plane.segment_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.crossing_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.lower_from_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.free_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.fit_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3.Plane.two_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+24 axiom reports checked. Lean checks passed.

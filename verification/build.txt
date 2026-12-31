@@ -1,0 +1,7 @@
+Tectonic 0.17.0+20260731, Python 3.12.14, pypdf 6.21.4, pdfplumber 0.11.9
+SOURCE_DATE_EPOCH=1798681511
+python -B build.py
+python -B check_pdf.py
+Style SHA-256 a430a875d561235951800e4e21d2631e18ddf0b369646ec276f43ea5080f27c3
+PDF SHA-256 0c173a84eb12cba6b081a29ffa4990fafbe535eeca0c5147fb554153c68c8236
+13 pages, 20 direct resource fonts, 0 flags. Inspect the rendered pages as well.
